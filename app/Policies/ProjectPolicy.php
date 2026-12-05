@@ -87,13 +87,19 @@ class ProjectPolicy
 
         return $targetMembership->pivot->role !== 'manager';
     }
+    /**
+     * Editing a member's account (name, username, email, password) changes the
+     * global user record, not just their membership. So it is only allowed for
+     * accounts the project owner created themselves.
+     */
     public function editMember(User $user, Project $project, User $target): bool
     {
         if ($target->id === $project->owner_id) {
             return false;
         }
 
-        return $project->owner_id === $user->id;
+        return $project->owner_id === $user->id
+            && $target->created_by === $user->id;
     }
 
 

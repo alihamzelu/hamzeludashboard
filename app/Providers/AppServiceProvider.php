@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\ProjectInvitation;
+use App\Models\Question;
+use App\Policies\QuestionPolicy;
 use App\Policies\ProjectPolicy;
 use App\Policies\TeamInvitationPolicy;
 use App\Policies\TaskPolicy;
@@ -23,5 +25,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Project::class, ProjectPolicy::class);
         Gate::policy(Task::class, TaskPolicy::class);
         Gate::policy(ProjectInvitation::class, TeamInvitationPolicy::class);
+        Gate::policy(Question::class, QuestionPolicy::class);
     }
 }

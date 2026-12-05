@@ -168,8 +168,8 @@
                         </p>
                     </div>
 
-                    @can('editMember', [$ownedProjects->first(), $member])
-                        @if($ownedProjects->isNotEmpty())
+                    @if($ownedProjects->isNotEmpty())
+                        @can('editMember', [$ownedProjects->first(), $member])
                             <a
                                 href="{{ route('teams.edit', $member->username) }}"
                                 class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
@@ -180,8 +180,8 @@
                                           d="M16.862 3.487a2.1 2.1 0 013.65 2.1L8.2 17.9l-4.2.8.8-4.2L16.862 3.487zM15 5l4 4" />
                                 </svg>
                             </a>
-                        @endif
-                    @endcan
+                        @endcan
+                    @endif
                 </div>
 
                 <div class="mb-5 flex items-center justify-between gap-3">

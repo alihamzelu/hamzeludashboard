@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 #[Fillable([
     'name',
     'username',
+    'created_by',
     'email',
     'password',
     'notify_email',

@@ -27,6 +27,7 @@ class ProjectMemberController extends Controller
             $user = User::create([
                 'name' => $validated['name'],
                 'username' => $validated['username'],
+                'created_by' => auth()->id(),
                 'email' => $validated['email'] ?? null,
                 'password' => Hash::make($validated['password']),
             ]);

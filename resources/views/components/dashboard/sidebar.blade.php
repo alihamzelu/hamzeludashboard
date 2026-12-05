@@ -32,6 +32,13 @@
   $unreadMessages = auth()->check()
   ? auth()->user()->unreadNotifications->where('data.type', 'new_message')->count()
   : 0;
+
+  // Q&A: owners / managers get an extra "answer questions" link with a badge.
+  $isQuestionStaff = auth()->check() && \App\Models\Question::staffProjectsQuery(auth()->user())->exists();
+  $openQuestionsForStaff = $isQuestionStaff
+  ? \App\Models\Question::managedBy(auth()->user())->where('status', 'open')->count()
+  : 0;
+  $inQuestionInbox = request()->routeIs('questions.manage') || request('from') === 'manage';
   @endphp
 
   <nav class="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
@@ -79,6 +86,29 @@
       </span>
       @endif
     </a>
+
+    <a href="{{ route('questions.index') }}"
+      class="sidebar-link {{ request()->routeIs('questions.*') && ! $inQuestionInbox ? 'active' : 'text-gray-600' }} flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span class="sidebar-text">پرسش و پاسخ</span>
+    </a>
+
+    @if($isQuestionStaff)
+    <a href="{{ route('questions.manage') }}"
+      class="sidebar-link {{ $inQuestionInbox ? 'active' : 'text-gray-600' }} flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+      <span class="sidebar-text">پاسخ به پرسش‌ها</span>
+      @if($openQuestionsForStaff > 0)
+      <span class="mr-auto bg-black text-white text-xs px-2 py-0.5 rounded-full sidebar-badge">
+        {{ $openQuestionsForStaff }}
+      </span>
+      @endif
+    </a>
+    @endif
 
     <a href="{{ route('team.index') }}"
       class="sidebar-link {{ request()->routeIs('team.*') ? 'active' : 'text-gray-600' }} flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition">
